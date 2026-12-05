@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { headerKey, parseCsv, readAvailableApartments, sheetColumns } from "./sync-from-sheet.mjs";
+import {
+  correctSheetAddress,
+  headerKey,
+  normalizeUnitType,
+  parseCsv,
+  readAvailableApartments,
+  resolvedUnitType,
+  sheetColumns,
+} from "./sync-from-sheet.mjs";
 
 /** Available Apartments tab after column A (the duplicate Virtual Tour Links) was deleted. */
 const CURRENT_HEADERS = [
@@ -251,6 +259,53 @@ test("a header row without Status fails closed", () => {
 test("the parser keeps quoted commas inside a field", () => {
   const rows = parseCsv('Property,Office Notes\n"1 Test, Street","a, b"\n');
   assert.deepEqual(rows[1], ["1 Test, Street", "a, b"]);
+});
+
+test("Coonly Court is published as Coonley Court, matching the building already on the board", () => {
+  assert.equal(correctSheetAddress("15 Coonly Court"), "15 Coonley Court");
+  assert.equal(correctSheetAddress("15 Coonley Court"), "15 Coonley Court");
+  assert.equal(correctSheetAddress("9 Baltc Ave"), "9 Baltc Ave");
+
+  const { apartments } = readAvailableApartments(csv(CURRENT_HEADERS, [
+    {
+      Property: "15 Coonly Court",
+      Unit: "Unit 2",
+      "Unit Type": "3BR/1BA",
+      "Min Rent": "",
+      "Target Rent": "$3,550.00",
+      Zip: "10303",
+      Status: "Turnover In Progress",
+      NYCHA: "YES",
+      "HPD/TrustFund": "YES",
+      "Utilities Included": "NO",
+      "Washer/Dryer": "NO",
+      "VT READY": "NO",
+      "Virtual Tour Links": "",
+      "Office Notes": "",
+      Sqft: "",
+    },
+  ]));
+  assert.equal(apartments.length, 1);
+  assert.equal(apartments[0].address, "15 Coonley Court");
+  assert.equal(apartments[0].unit, "Unit 2");
+  assert.equal(apartments[0].targetRent, 3550);
+  assert.equal(apartments[0].tourUrl, null);
+});
+
+test("3Br and 1Br normalize to BR, and a blank sheet type keeps the published type", () => {
+  assert.equal(normalizeUnitType("3Br/1BA"), "3BR/1BA");
+  assert.equal(normalizeUnitType("1Br/1BA"), "1BR/1BA");
+  assert.equal(normalizeUnitType("4Br/1.5BA"), "4BR/1.5BA");
+  assert.equal(normalizeUnitType("3br/1BA"), "3BR/1BA");
+  assert.equal(normalizeUnitType("3B/1B"), "3B/1B");
+  assert.equal(normalizeUnitType("2BR/1BA"), "2BR/1BA");
+  assert.equal(normalizeUnitType("0BR/1BA"), "0BR/1BA");
+  assert.equal(normalizeUnitType(null), null);
+
+  assert.equal(resolvedUnitType(null, "3B/1B"), "3B/1B");
+  assert.equal(resolvedUnitType("2BR/1BA", "3B/1B"), "2BR/1BA");
+  assert.equal(resolvedUnitType("1Br/1BA", null, { normalize: true }), "1BR/1BA");
+  assert.equal(resolvedUnitType("3Br/1BA", "3B/1B"), "3Br/1BA");
 });
 
 test("a unit case typo is stored as Unit, and blank rents stay blank", () => {

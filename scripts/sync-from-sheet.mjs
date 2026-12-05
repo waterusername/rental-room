@@ -50,8 +50,15 @@ import { addressKey, unitKey } from "../lib/address-key.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataPath = resolve(root, "data/rental-listings.json");
 
-// Known sheet typos -> address spelling used on the site.
-const ADDRESS_ALIASES = { "9 baltc avenue": "9 baltic avenue" };
+// Known sheet typos -> address key used to match a unit already on the site.
+const ADDRESS_ALIASES = {
+  "9 baltc avenue": "9 baltic avenue",
+  "15 coonly court": "15 coonley court",
+};
+// Typos stored with the spelling already published for that building.
+const ADDRESS_CORRECTIONS = {
+  "15 coonly court": "15 Coonley Court",
+};
 // Known unit typos. "Uni t1" is a split word; "UNit 2" is a case typo.
 const UNIT_FIXES = [
   [/^Uni t\s*(\w+)$/i, "Unit $1"],
@@ -81,6 +88,31 @@ const keyOf = (address, unit) => {
   const a = addressKey(address);
   return `${ADDRESS_ALIASES[a] ?? a}|${unitKey(unit)}`;
 };
+
+/** "15 Coonly Court" is the sheet typo for 15 Coonley Court. */
+export function correctSheetAddress(address) {
+  return ADDRESS_CORRECTIONS[addressKey(address)] ?? address;
+}
+
+/**
+ * Bedroom shorthand "3Br" / "1Br" is stored as "3BR" / "1BR".
+ * Forms already using "3B/1B" are left as written.
+ */
+export function normalizeUnitType(value) {
+  if (!value) return value;
+  return value
+    .replace(/(\d+(?:\.\d+)?)br\b/gi, "$1BR")
+    .replace(/(\d+(?:\.\d+)?)ba\b/gi, "$1BA");
+}
+
+/**
+ * A blank Unit Type cell does not wipe a type already published.
+ * New rows normalize Br/Ba shorthand. Existing rows keep the sheet text.
+ */
+export function resolvedUnitType(sheetType, existingType, { normalize = false } = {}) {
+  if (sheetType == null) return existingType ?? null;
+  return normalize ? normalizeUnitType(sheetType) : sheetType;
+}
 
 /** Header text used to find a column. Order is not a position. */
 const SHEET_COLUMNS = [
@@ -185,7 +217,7 @@ export function readAvailableApartments(csvText) {
     }
     const tour = clean(cell(r, columns, "tourUrl"))?.split(" ")[0] ?? null;
     apartments.push({
-      address: first,
+      address: correctSheetAddress(first),
       unit,
       unitType: clean(cell(r, columns, "unitType")),
       minRent: money(cell(r, columns, "minRent")),
@@ -217,7 +249,8 @@ function syncFromCsv(csvPath, { dryRun }) {
     sheetKeys.add(k);
     const old = byKey.get(k);
     const fields = {
-      unitType: s.unitType, minRent: s.minRent, targetRent: s.targetRent, zip: s.zip ?? old?.zip ?? null,
+      unitType: resolvedUnitType(s.unitType, old?.unitType, { normalize: !old }),
+      minRent: s.minRent, targetRent: s.targetRent, zip: s.zip ?? old?.zip ?? null,
       status: s.status, nycha: s.nycha, hpdTrustFund: s.hpdTrustFund, utilitiesIncluded: s.utilitiesIncluded,
       washerDryer: s.washerDryer, tourReady: s.tourReady, officeNotes: s.officeNotes,
     };
