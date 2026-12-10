@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-28T13:17:06.200Z",
+  "generatedAt": "2026-12-10T13:59:09.811Z",
   "note": "Apartment exteriors only, keyed by the normalized address. Refresh with npm run streetview.",
   "photos": {
     "1 coonley court": {
@@ -15,6 +15,17 @@
       "panoid": "j8mfRsqcOJw1KSS1QrThGQ",
       "distanceMeters": 15,
       "heading": 107
+    },
+    "11 sharpe avenue": {
+      "src": "/street-view/11-sharpe-avenue.jpg",
+      "kind": "map",
+      "alt": "Map showing 11 Sharpe Ave, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "11 Sharpe Ave",
+      "zip": "10302",
+      "query": "11 Sharpe Ave, Staten Island, NY 10302",
+      "lat": 40.6398441,
+      "lon": -74.136412
     },
     "111 osgood avenue": {
       "src": "/street-view/111-osgood-avenue.jpg",
@@ -69,6 +80,17 @@
       "distanceMeters": 6,
       "heading": 275
     },
+    "126 alaska street": {
+      "src": "/street-view/126-alaska-street.jpg",
+      "kind": "map",
+      "alt": "Map showing 126 Alaska Street, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "126 Alaska Street",
+      "zip": "10310",
+      "query": "126 Alaska Street, Staten Island, NY 10310",
+      "lat": 40.6360715,
+      "lon": -74.1208298
+    },
     "128 port richmond avenue": {
       "src": "/street-view/128-port-richmond-avenue.jpg",
       "kind": "streetview",
@@ -96,6 +118,17 @@
       "panoid": "2Fr9N1sLiYTbyOwsSgWvfw",
       "distanceMeters": 18,
       "heading": 161
+    },
+    "138 osgood avenue": {
+      "src": "/street-view/138-osgood-avenue.jpg",
+      "kind": "map",
+      "alt": "Map showing 138 Osgood Avenue, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "138 Osgood Avenue",
+      "zip": "10304",
+      "query": "138 Osgood Avenue, Staten Island, NY 10304",
+      "lat": 40.6180499,
+      "lon": -74.0815187
     },
     "14 fancher place": {
       "src": "/street-view/14-fancher-place.jpg",
@@ -185,6 +218,28 @@
       "query": "187 York Ave, Staten Island, NY 10301",
       "lat": 40.6418038,
       "lon": -74.087549
+    },
+    "196 lexington avenue": {
+      "src": "/street-view/196-lexington-avenue.jpg",
+      "kind": "map",
+      "alt": "Map showing 196 Lexington Avenue, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "196 Lexington Avenue",
+      "zip": "10302",
+      "query": "196 Lexington Avenue, Staten Island, NY 10302",
+      "lat": 40.6275054,
+      "lon": -74.137117
+    },
+    "21 mariners lane": {
+      "src": "/street-view/21-mariners-lane.jpg",
+      "kind": "map",
+      "alt": "Map showing 21 Mariners Lane, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "21 Mariners Lane",
+      "zip": "10303",
+      "query": "21 Mariners Lane, Staten Island, NY 10303",
+      "lat": 40.6366543,
+      "lon": -74.1520234
     },
     "21 stanley avenue": {
       "src": "/street-view/21-stanley-avenue.jpg",
@@ -323,6 +378,17 @@
       "distanceMeters": 17,
       "heading": 196
     },
+    "35a langere place": {
+      "src": "/street-view/35a-langere-place.jpg",
+      "kind": "map",
+      "alt": "Map showing 35A Langere Pl, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "35A Langere Pl",
+      "zip": "10305",
+      "query": "35A Langere Pl, Staten Island, NY 10305",
+      "lat": 40.6175168,
+      "lon": -74.0719385
+    },
     "35c langere place": {
       "src": "/street-view/35c-langere-place.jpg",
       "kind": "streetview",
@@ -365,6 +431,17 @@
       "distanceMeters": 11,
       "heading": 302
     },
+    "3880 amboy road": {
+      "src": "/street-view/3880-amboy-road.jpg",
+      "kind": "map",
+      "alt": "Map showing 3880 Amboy Rd, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "3880 Amboy Rd",
+      "zip": "10312",
+      "query": "3880 Amboy Rd, Staten Island, NY 10312",
+      "lat": 40.5515109,
+      "lon": -74.147867
+    },
     "390 st marks place": {
       "src": "/street-view/390-st-marks-place.jpg",
       "kind": "streetview",
@@ -378,6 +455,17 @@
       "panoid": "3WO9pV_fGG3csWb0Zc6R3A",
       "distanceMeters": 14,
       "heading": 257
+    },
+    "3b ludwig lane": {
+      "src": "/street-view/3b-ludwig-lane.jpg",
+      "kind": "map",
+      "alt": "Map showing 3B Ludwig Ln, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "3B Ludwig Ln",
+      "zip": "10303",
+      "query": "3B Ludwig Ln, Staten Island, NY 10303",
+      "lat": 40.6219942,
+      "lon": -74.1580996
     },
     "402-404 jersey street": {
       "src": "/street-view/402-404-jersey-street.jpg",
@@ -421,6 +509,28 @@
       "distanceMeters": 18,
       "heading": 316
     },
+    "47 dongan street": {
+      "src": "/street-view/47-dongan-street.jpg",
+      "kind": "map",
+      "alt": "Map showing 47 Dongan Street, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "47 Dongan Street",
+      "zip": "10310",
+      "query": "47 Dongan Street, Staten Island, NY 10310",
+      "lat": 40.6361107,
+      "lon": -74.1241929
+    },
+    "58 taft avenue": {
+      "src": "/street-view/58-taft-avenue.jpg",
+      "kind": "map",
+      "alt": "Map showing 58 Taft Avenue, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "58 Taft Avenue",
+      "zip": "10301",
+      "query": "58 Taft Avenue, Staten Island, NY 10301",
+      "lat": 40.6407414,
+      "lon": -74.0850254
+    },
     "627 cary avenue": {
       "src": "/street-view/627-cary-avenue.jpg",
       "kind": "streetview",
@@ -448,6 +558,17 @@
       "panoid": "UrMaVk_w3u2uX38IAaC93g",
       "distanceMeters": 20,
       "heading": 12
+    },
+    "65 n burgher avenue": {
+      "src": "/street-view/65-n-burgher-avenue.jpg",
+      "kind": "map",
+      "alt": "Map showing 65 N Burgher Ave, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "65 N Burgher Ave",
+      "zip": "10310",
+      "query": "65 N Burgher Ave, Staten Island, NY 10310",
+      "lat": 40.6398991,
+      "lon": -74.1152052
     },
     "661 bay street": {
       "src": "/street-view/661-bay-street.jpg",

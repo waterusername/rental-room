@@ -152,6 +152,7 @@ test("the published snapshot hides reserved units and labels turnover as Coming 
   const raw = JSON.parse(
     fs.readFileSync(new URL("../data/rental-listings.json", import.meta.url), "utf8"),
   ) as {
+    source: { snapshotDate: string };
     listings: { apartments: Listing[]; reserved: Listing[] };
   };
   const board = groupBoardListings(raw.listings.apartments, raw.listings.reserved);
@@ -203,8 +204,12 @@ test("the published snapshot hides reserved units and labels turnover as Coming 
   // 627 Cary Avenue Unit 1 left the Available tab on 2026-11-13 (reserved 11/12/2026), so it is not shown.
   assert.equal(findListing("apt-627-cary-avenue-unit-1"), undefined);
   assert.equal(shownIds.has("apt-627-cary-avenue-unit-1"), false);
+  assert.equal(raw.source.snapshotDate, "2026-12-10");
   assert.equal(available.listings.length, 28);
-  assert.equal(comingUp.listings.length, 6);
+  assert.equal(comingUp.listings.length, 21);
+  assert.equal(shownIds.size, 49);
+  assert.equal(raw.listings.apartments.some((item) => /maxie/i.test(item.address)), false);
+  assert.equal(raw.listings.apartments.some((item) => /coonly/i.test(item.address)), false);
   const alaska = findListing("apt-124-alaska-st-unit-2-bsmt");
   assert.ok(alaska);
   assert.equal(hasMatterportTour(alaska), true);
@@ -231,9 +236,232 @@ test("the published snapshot hides reserved units and labels turnover as Coming 
   assert.equal(york.zip, "10301");
   assert.equal(york.status, "Turnover In Progress");
   assert.equal(york.minRent, null);
-  assert.equal(york.targetRent, null);
+  assert.equal(york.targetRent, 2750);
   assert.deepEqual(york.tours, []);
   assert.equal(listingSqft(york), null);
+  const hillside = findListing("apt-116-hillside-ave-unit-1");
+  assert.ok(hillside);
+  assert.equal(hillside.utilitiesIncluded, "YES both");
+  assert.equal(hillside.unitType, "4Br/2BA");
+  assert.equal(hillside.targetRent, 3850);
+  assert.equal(hillside.zip, "10304");
+  assert.deepEqual(hillside.tours, []);
+  const portRichmond = findListing("apt-434-port-richmond-ave-unit-2f");
+  assert.ok(portRichmond);
+  assert.equal(portRichmond.minRent, 2500);
+  assert.equal(portRichmond.targetRent, 2500);
+  assert.equal(available.listings.some((item) => item.id === portRichmond.id), true);
+  const stanley = findListing("apt-21-stanley-avenue-unit-1");
+  assert.ok(stanley);
+  assert.equal(stanley.unitType, "3B/1B");
+  assert.equal(available.listings.some((item) => item.id === stanley.id), true);
+  const addedComingUp = [
+    {
+      id: "apt-116-hillside-ave-unit-2",
+      address: "116 Hillside Ave",
+      unit: "Unit 2",
+      unitType: "1BR/1BA",
+      targetRent: 2500,
+      zip: "10304",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "YES both",
+      washerDryer: "YES",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-3880-amboy-rd-unit-2r",
+      address: "3880 Amboy Rd",
+      unit: "Unit 2R",
+      unitType: "1BR/1BA",
+      targetRent: 2500,
+      zip: "10312",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "YES both",
+      washerDryer: "YES",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-3b-ludwig-ln-unit-1",
+      address: "3B Ludwig Ln",
+      unit: "Unit 1",
+      unitType: "0BR/1BA",
+      targetRent: 2500,
+      zip: "10303",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "YES both",
+      washerDryer: "NO",
+      hpdTrustFund: "NO",
+    },
+    {
+      id: "apt-15-coonley-court-unit-2",
+      address: "15 Coonley Court",
+      unit: "Unit 2",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10303",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-35a-langere-pl-unit-a",
+      address: "35A Langere Pl",
+      unit: "Unit A",
+      unitType: "3BR/2BA",
+      targetRent: 3550,
+      zip: "10305",
+      status: "Under Initial Development",
+      utilitiesIncluded: "NO",
+      washerDryer: "YES",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-11-sharpe-ave-unit-1",
+      address: "11 Sharpe Ave",
+      unit: "Unit 1",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10302",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "YES",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-99-wright-st-unit-4",
+      address: "99 Wright St",
+      unit: "Unit 4",
+      unitType: "1BR/1BA",
+      targetRent: 2500,
+      zip: "10304",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-65-n-burgher-ave-unit-1",
+      address: "65 N Burgher Ave",
+      unit: "Unit 1",
+      unitType: "1BR/1BA",
+      targetRent: 2500,
+      zip: "10310",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-124-alaska-st-unit-2",
+      address: "124 Alaska St",
+      unit: "Unit 2",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10310",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-126-alaska-street-unit-2",
+      address: "126 Alaska Street",
+      unit: "Unit 2",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10310",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-138-osgood-avenue-wh",
+      address: "138 Osgood Avenue",
+      unit: "WH",
+      unitType: "2BR/1BA",
+      targetRent: 2750,
+      zip: "10304",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-196-lexington-avenue-unit-2",
+      address: "196 Lexington Avenue",
+      unit: "Unit 2",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10302",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "YES",
+      hpdTrustFund: "NO",
+    },
+    {
+      id: "apt-21-mariners-lane-unit-1",
+      address: "21 Mariners Lane",
+      unit: "Unit 1",
+      unitType: "2BR/1BA",
+      targetRent: 2750,
+      zip: "10303",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-58-taft-avenue-unit-2",
+      address: "58 Taft Avenue",
+      unit: "Unit 2",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10301",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-47-dongan-street-unit-1",
+      address: "47 Dongan Street",
+      unit: "Unit 1",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10310",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "YES",
+      hpdTrustFund: "YES",
+    },
+  ] as const;
+  assert.equal(addedComingUp.length, 15);
+  for (const expected of addedComingUp) {
+    const item = findListing(expected.id);
+    assert.ok(item, expected.id);
+    assert.equal(item.address, expected.address, expected.id);
+    assert.equal(item.unit, expected.unit, expected.id);
+    assert.equal(item.unitType, expected.unitType, expected.id);
+    assert.equal(item.minRent, null, expected.id);
+    assert.equal(item.targetRent, expected.targetRent, expected.id);
+    assert.equal(item.zip, expected.zip, expected.id);
+    assert.equal(item.status, expected.status, expected.id);
+    assert.equal(item.utilitiesIncluded, expected.utilitiesIncluded, expected.id);
+    assert.equal(item.washerDryer, expected.washerDryer, expected.id);
+    assert.equal(item.hpdTrustFund, expected.hpdTrustFund, expected.id);
+    assert.deepEqual(item.tours, [], expected.id);
+    assert.equal(hasMatterportTour(item), false, expected.id);
+    assert.equal(listingSqft(item), null, expected.id);
+    assert.equal(comingUp.listings.some((row) => row.id === item.id), true, expected.id);
+    assert.equal(available.listings.some((row) => row.id === item.id), false, expected.id);
+  }
+  const alaskaUpper = findListing("apt-124-alaska-st-unit-2");
+  assert.ok(alaskaUpper);
+  assert.equal(alaska.unit, "Unit 2 - BSMT");
+  assert.notEqual(alaskaUpper.id, alaska.id);
+  assert.notEqual(alaskaUpper.unit, alaska.unit);
   assert.equal(raw.listings.apartments.some((item) => item.id === "apt-230-benziger-ave-1"), false);
   for (const item of comingUp.listings) {
     const turnover = statusBoardSection(item.status) === "coming-up";
