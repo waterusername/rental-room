@@ -204,10 +204,10 @@ test("the published snapshot hides reserved units and labels turnover as Coming 
   // 627 Cary Avenue Unit 1 left the Available tab on 2026-11-13 (reserved 11/12/2026), so it is not shown.
   assert.equal(findListing("apt-627-cary-avenue-unit-1"), undefined);
   assert.equal(shownIds.has("apt-627-cary-avenue-unit-1"), false);
-  assert.equal(raw.source.snapshotDate, "2026-12-05");
+  assert.equal(raw.source.snapshotDate, "2026-12-10");
   assert.equal(available.listings.length, 28);
-  assert.equal(comingUp.listings.length, 19);
-  assert.equal(shownIds.size, 47);
+  assert.equal(comingUp.listings.length, 21);
+  assert.equal(shownIds.size, 49);
   assert.equal(raw.listings.apartments.some((item) => /maxie/i.test(item.address)), false);
   assert.equal(raw.listings.apartments.some((item) => /coonly/i.test(item.address)), false);
   const alaska = findListing("apt-124-alaska-st-unit-2-bsmt");
@@ -398,7 +398,7 @@ test("the published snapshot hides reserved units and labels turnover as Coming 
       status: "Turnover In Progress",
       utilitiesIncluded: "NO",
       washerDryer: "YES",
-      hpdTrustFund: null,
+      hpdTrustFund: "NO",
     },
     {
       id: "apt-21-mariners-lane-unit-1",
@@ -410,10 +410,34 @@ test("the published snapshot hides reserved units and labels turnover as Coming 
       status: "Turnover In Progress",
       utilitiesIncluded: "NO",
       washerDryer: "NO",
-      hpdTrustFund: null,
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-58-taft-avenue-unit-2",
+      address: "58 Taft Avenue",
+      unit: "Unit 2",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10301",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "NO",
+      hpdTrustFund: "YES",
+    },
+    {
+      id: "apt-47-dongan-street-unit-1",
+      address: "47 Dongan Street",
+      unit: "Unit 1",
+      unitType: "3BR/1BA",
+      targetRent: 3550,
+      zip: "10310",
+      status: "Turnover In Progress",
+      utilitiesIncluded: "NO",
+      washerDryer: "YES",
+      hpdTrustFund: "YES",
     },
   ] as const;
-  assert.equal(addedComingUp.length, 13);
+  assert.equal(addedComingUp.length, 15);
   for (const expected of addedComingUp) {
     const item = findListing(expected.id);
     assert.ok(item, expected.id);

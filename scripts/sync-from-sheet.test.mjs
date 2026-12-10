@@ -306,6 +306,8 @@ test("3Br and 1Br normalize to BR, and a blank sheet type keeps the published ty
   assert.equal(resolvedUnitType("2BR/1BA", "3B/1B"), "2BR/1BA");
   assert.equal(resolvedUnitType("1Br/1BA", null, { normalize: true }), "1BR/1BA");
   assert.equal(resolvedUnitType("3Br/1BA", "3B/1B"), "3Br/1BA");
+  assert.equal(resolvedUnitType("3Br/1BA", "3BR/1BA"), "3BR/1BA");
+  assert.equal(resolvedUnitType("1Br/1BA", "1BR/1BA"), "1BR/1BA");
 });
 
 test("a unit case typo is stored as Unit, and blank rents stay blank", () => {

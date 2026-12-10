@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:03:49.805Z",
+  "generatedAt": "2026-12-10T13:59:09.811Z",
   "note": "Apartment exteriors only, keyed by the normalized address. Refresh with npm run streetview.",
   "photos": {
     "1 coonley court": {
@@ -508,6 +508,28 @@
       "panoid": "Vdd6OZVXBRDH38m38zWHFw",
       "distanceMeters": 18,
       "heading": 316
+    },
+    "47 dongan street": {
+      "src": "/street-view/47-dongan-street.jpg",
+      "kind": "map",
+      "alt": "Map showing 47 Dongan Street, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "47 Dongan Street",
+      "zip": "10310",
+      "query": "47 Dongan Street, Staten Island, NY 10310",
+      "lat": 40.6361107,
+      "lon": -74.1241929
+    },
+    "58 taft avenue": {
+      "src": "/street-view/58-taft-avenue.jpg",
+      "kind": "map",
+      "alt": "Map showing 58 Taft Avenue, Staten Island",
+      "credit": "Location map · © OpenStreetMap",
+      "address": "58 Taft Avenue",
+      "zip": "10301",
+      "query": "58 Taft Avenue, Staten Island, NY 10301",
+      "lat": 40.6407414,
+      "lon": -74.0850254
     },
     "627 cary avenue": {
       "src": "/street-view/627-cary-avenue.jpg",

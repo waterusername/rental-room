@@ -107,11 +107,14 @@ export function normalizeUnitType(value) {
 
 /**
  * A blank Unit Type cell does not wipe a type already published.
- * New rows normalize Br/Ba shorthand. Existing rows keep the sheet text.
+ * New rows normalize Br/Ba shorthand. An existing row keeps its published
+ * spelling when the sheet differs only by that shorthand ("3Br" vs "3BR").
  */
 export function resolvedUnitType(sheetType, existingType, { normalize = false } = {}) {
   if (sheetType == null) return existingType ?? null;
-  return normalize ? normalizeUnitType(sheetType) : sheetType;
+  if (normalize) return normalizeUnitType(sheetType);
+  if (existingType && normalizeUnitType(sheetType) === existingType) return existingType;
+  return sheetType;
 }
 
 /** Header text used to find a column. Order is not a position. */
